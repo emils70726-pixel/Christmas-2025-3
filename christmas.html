@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas!</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Roboto:wght@400&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(to bottom, #0f0c29, #302b63, #24243e);
+            overflow: hidden;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        /* OPTIMIZED SNOWFALL - Pure CSS, no HTML spam */
+        .snowflakes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background-image:
+                radial-gradient(circle, white 2px, transparent 2px),
+                radial-gradient(circle, white 3px, transparent 3px),
+                radial-gradient(circle, white 1.5px, transparent 1.5px);
+            background-size: 50px 50px, 80px 80px, 60px 60px;
+            background-position:
+                0 0, 30px 40px, 10px 20px;
+            animation: snowfall 20s linear infinite;
+            opacity: 0.9;
+        }
+
+        /* Multiple layers for depth and variety */
+        .snowflakes::before,
+        .snowflakes::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                radial-gradient(circle, white 2px, transparent 2px),
+                radial-gradient(circle, white 2.5px, transparent 2.5px);
+            background-size: 70px 70px, 100px 100px;
+            animation: snowfall 25s linear infinite;
+        }
+
+        .snowflakes::before {
+            background-position: 20px 10px, 50px 60px;
+            animation-duration: 30s;
+            animation-delay: -10s;
+            opacity: 0.7;
+        }
+
+        .snowflakes::after {
+            background-position: 40px 30px, 80px 10px;
+            animation-duration: 22s;
+            animation-delay: -5s;
+            opacity: 0.8;
+        }
+
+        @keyframes snowfall {
+            0% {
+                background-position:
+                    0 0, 30px 40px, 10px 20px,
+                    20px 10px, 50px 60px,
+                    40px 30px, 80px 10px;
+                transform: translateY(-100%);
+            }
+            100% {
+                background-position:
+                    0 100vh, 30px calc(100vh + 40px), 10px calc(100vh + 20px),
+                    20px calc(100vh + 10px), 50px calc(100vh + 60px),
+                    40px calc(100vh + 30px), 80px calc(100vh + 10px);
+                transform: translateY(0);
+            }
+        }
+
+        /* Card Container */
+        .christmas-card {
+            position: relative;
+            width: 400px;
+            height: 600px;
+            perspective: 2000px;
+            z-index: 10;
+        }
+
+        input#open {
+            display: none;
+        }
+
+        .open-label {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .card-front, .card-inside {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            transition: transform 1s ease-in-out;
+        }
+
+        .card-front {
+            background: linear-gradient(to bottom, #c94038, #8b0000);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .card-inside {
+            background: #fff;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transform: rotateY(180deg);
+        }
+
+        #open:checked ~ .card-front {
+            transform: rotateY(-180deg);
+        }
+
+        #open:checked ~ .card-inside {
+            transform: rotateY(0deg);
+        }
+
+        /* Detailed Christmas Tree */
+        .tree-container {
+            position: relative;
+            margin-bottom: 60px;
+        }
+
+        .tree {
+            position: relative;
+            width: 240px;
+        }
+
+        .tier1, .tier2, .tier3 {
+            width: 0;
+            height: 0;
+            border-left: 120px solid transparent;
+            border-right: 120px solid transparent;
+            border-bottom: 120px solid #0a3d2e;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .tier2 {
+            border-bottom-width: 100px;
+            border-left-width: 100px;
+            border-right-width: 100px;
+            margin-top: -40px;
+        }
+
+        .tier3 {
+            border-bottom-width: 80px;
+            border-left-width: 80px;
+            border-right-width: 80px;
+            margin-top: -40px;
+        }
+
+        .trunk {
+            width: 40px;
+            height: 60px;
+            background: #8b4513;
+            margin: 0 auto;
+            border-radius: 5px;
+        }
+
+        .star {
+            position: absolute;
+            top: -160px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 50px;
+            color: gold;
+            text-shadow: 0 0 15px #ffeb3b, 0 0 25px #ffd700;
+            animation: twinkle 2s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            from { opacity: 0.8; transform: translateX(-50%) scale(1); }
+            to { opacity: 1; transform: translateX(-50%) scale(1.1); }
+        }
+
+        .ornaments {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+
+        .light {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            box-shadow: 0 0 12px 4px currentColor;
+            animation: glow 1.5s infinite alternate;
+        }
+
+        .light:nth-child(1) { top: 80px; left: 80px; background: #ff0000; color: #ff0000; animation-delay: 0s; }
+        .light:nth-child(2) { top: 60px; left: 160px; background: #00ff00; color: #00ff00; animation-delay: 0.3s; }
+        .light:nth-child(3) { top: 120px; left: 120px; background: #ffff00; color: #ffff00; animation-delay: 0.6s; }
+        .light:nth-child(4) { top: 100px; left: 40px; background: #0000ff; color: #0000ff; animation-delay: 0.9s; }
+        .light:nth-child(5) { top: 140px; left: 180px; background: #ff00ff; color: #ff00ff; animation-delay: 1.2s; }
+        .light:nth-child(6) { top: 180px; left: 100px; background: #ff8800; color: #ff8800; animation-delay: 0.4s; }
+        .light:nth-child(7) { top: 200px; left: 160px; background: #00ffff; color: #00ffff; animation-delay: 0.8s; }
+        .light:nth-child(8) { top: 160px; left: 60px; background: #ff1493; color: #ff1493; animation-delay: 1s; }
+
+        @keyframes glow {
+            from { opacity: 0.7; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1.2); }
+        }
+
+        .click-text {
+            position: absolute;
+            bottom: 50px;
+            font-size: 20px;
+            color: gold;
+            text-shadow: 0 0 10px #000;
+        }
+
+        .title {
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: 60px;
+            color: #c94038;
+            margin-bottom: 20px;
+        }
+
+        .message {
+            font-size: 24px;
+            text-align: center;
+            padding: 0 40px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <!-- Single div for infinite snowflakes -->
+    <div class="snowflakes"></div>
+
+    <div class="christmas-card">
+        <input type="checkbox" id="open">
+        <label class="open-label" for="open"></label>
+
+        <div class="card-front">
+            <div class="tree-container">
+                <div class="tree">
+                    <div class="star">✦</div>
+                    <div class="tier1"></div>
+                    <div class="tier2"></div>
+                    <div class="tier3"></div>
+                    <div class="trunk"></div>
+                    <div class="ornaments">
+                        <div class="light"></div>
+                        <div class="light"></div>
+                        <div class="light"></div>
+                        <div class="light"></div>
+                        <div class="light"></div>
+                        <div class="light"></div>
+                        <div class="light"></div>
+                        <div class="light"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="click-text">Click to Open</div>
+        </div>
+
+        <div class="card-inside">
+            <div class="title">Merry Christmas!</div>
+            <div class="message">
+                Wishing you a holiday season filled with joy, peace, and wonderful moments with loved ones.<br><br>
+                May the new year bring you happiness and success!<br><br>
+                Warmest wishes,
+            </div>
+        </div>
+    </div>
+</body>
+</html>
